@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0b0d0e;
+  --color-foreground: #f0f2f5;
+
+  --color-card: #121619;
+  --color-surface: #171c20;
+
+  --color-primary: #b11226;
+  --color-primary-foreground: #ffffff;
+
+  --color-secondary: #d7263d;
+  /* was #b11226 (about 1.7:1 on the background); now readable as text */
+  --color-secondary-foreground: #ff4d63;
+  --color-accent-text: #ff4d63;
+
+  --color-muted: #1e2429;
+  --color-muted-foreground: #8c96a3;
+
+  --color-highlight: #f5a623;
+
+  --color-border: rgba(255, 59, 83, 0.15);
+
+  --radius: 0.75rem;
+}
+
+@layer base{
+  html{
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  button{
+    cursor: pointer;
+  }
+  body{
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: "Inter", sans-serif;
+  }
+  ::selection{
+    background-color: color-mix(in srgb, var(--color-primary) 70%, transparent);
+    color: var(--color-primary-foreground);
+  }
+  .font-serif{
+    font-family: "Playfair Display", serif;
+  }
+}
+@layer components{
+  .glass{
+    background-color: color-mix(in srgb, var(--color-surface) 50%, transparent);
+    backdrop-filter: blur(16px);
+    border: 1px solid color-mix(in srgb, var(--color-border) 50%, transparent);
+  }
+  .glass-strong{
+    background-color: color-mix(in srgb, var(--color-surface) 80%, transparent);
+    backdrop-filter: blur(24px);
+    border: 1px solid color-mix(in srgb, var(--color-border) 60%, transparent);
+  }
+  .glow-text{
+    text-shadow: 0 0 30px color-mix(in srgb, var(--color-primary) 50%, transparent);
+  }
+  .glow-border{
+    box-shadow: 0 0 20px color-mix(in srgb, var(--color-primary) 20%, transparent),
+    inset 0 0 20px color-mix(in srgb, var(--color-primary) 5%, transparent);
+  }
+}
+@layer utilities{
+  @keyframes fade-in{
+    from{
+      opacity: 0;
+      transform: translateY(20px);
+      filter: blur(10px);
+    }
+    to{
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+  }
+  @keyframes slow-drift{
+    0%,
+    100%{
+      transform: translate(0, 0);
+    }
+    25%{
+      transform: translate(20px, -30px);
+    }
+    50%{
+      transform: translate(-15px, -20px);
+    }
+    75%{
+      transform: translate(30px, 10px);
+    }
+  }
+
+  @keyframes float{
+    0%,
+    100%{
+      transform: translateY(0);
+    }
+    50%{
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes marquee{
+    0%{
+      transform: translateX(0);
+    }
+    100%{
+      transform: translateX(-50%);
+    }
+  }
+  .animate-fade-in{
+    animation: fade-in .8s ease-out both;
+  }
+  .animate-marquee{
+    animation: marquee 30s linear infinite;
+  }
+  .animate-float{
+    animation: float 4s ease-in-out infinite;
+  }
+  .animation-delay-100{
+    animation-delay: 100ms;
+  }
+  .animation-delay-200{
+    animation-delay: 200ms;
+  }
+  .animation-delay-300{
+    animation-delay: 300ms;
+  }
+  .animation-delay-400{
+    animation-delay: 400ms;
+  }
+  .animation-delay-500{
+    animation-delay: 500ms;
+  }
+  .animation-delay-600{
+    animation-delay: 600ms;
+  }
+  .animation-delay-800{
+    animation-delay: 800ms;
+  }
+  @keyframes animated-border{
+    0%{
+      stroke-dashoffset: 400;
+    }
+    100%{
+      stroke-dashoffset: -550;
+    }
+  }
+  .group:hover .animated-border-path{
+    animation: animated-border 1.5s linear infinite;
+  }
+  .animated-border:hover{
+    background-color: color-mix(in srgb, var(--color-primary) 15%, transparent);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 0 20px color-mix(in srgb, var(--color-primary) 20%, transparent);
+  }
+  @keyframes ashFloat {
+  0% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translateY(-25px) translateX(15px) rotate(180deg) scale(1.1);
+  }
+  100% {
+    transform: translateY(0px) rotate(360deg) scale(1);
+  }
+}
+
+.animate-ash-float {
+  animation: ashFloat linear infinite alternate;
+  will-change: transform;
+}
+}
+/* Chrome, Edge, Safari */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    var(--color-primary),
+    var(--color-secondary)
+  );
+  border-radius: 999px;
+  border: 2px solid var(--color-background);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    180deg,
+    var(--color-highlight),
+    var(--color-secondary)
+  );
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--color-background);
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-primary) var(--color-background);
+}
+
+/* Respect users who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .animate-float,
+  .animate-marquee,
+  .animate-ash-float {
+    animation: none;
+  }
+}
+
+/* Fade-in animations below the fold wait until they scroll into view (see useReveal) */
+[data-reveal="pending"] {
+  animation-play-state: paused;
+}
