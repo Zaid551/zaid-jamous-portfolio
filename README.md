@@ -1,16 +1,39 @@
-# React + Vite
+# Zaid Jamous — Developer Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> *"Crafting Digital Experiences with Precision."*
 
-Currently, two official plugins are available:
+**Live Demo:** [zaid-jamous-portfolio.vercel.app](https://zaid-jamous-portfolio.vercel.app/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Personal portfolio website for **Zaid Jamous**, a Junior Full-Stack Developer (Front-End Focused) and Software Engineering graduate from Latakia University. Built with a dark crimson aesthetic, custom glowing ash particle effects, and a clean responsive layout.
 
-## React Compiler
+## About Me
+- **Background:** Software Engineering graduate (Latakia University) with hands-on training from the **Tamkeen** Front-End internship and the **Bytes4Future** full-stack program (Aga Khan Foundation).
+- **Eye for Detail:** Former Arabic proofreader bringing clarity, precision, and consistency to every interface.
+- **Core Strengths:** Clean Code, Problem Solving, Teamwork (Git & Agile workflows), and UI Craftsmanship.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Toolbox & Tech Stack
+- **Frontend:** React.js, TypeScript, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, Bootstrap 5, Sass
+- **Backend & APIs:** NestJS, MongoDB, RESTful APIs, JWT Authentication, bcrypt
+- **Tools & Design:** Git, GitHub, VS Code, Postman, Figma, Responsive Design
 
-## Expanding the ESLint configuration
+## Features
+- **Hero Section:** Bold introduction with direct `Contact Me` and `Download CV` actions.
+- **Custom Visual Identity:** Dark theme accented with crimson highlights and a reusable `GlowingAshBackground` particle component.
+- **Structured Sections:** Smooth navigation across `About`, `Projects`, `Experience`, `Toolbox`, and `Contact`.
+- **Responsive Design:** Optimized for desktop and mobile viewing.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Getting Started
+
+```bash
+# Install dependencies
+npm install
+
+# Start the development server (Vite)
+npm run dev
+
+# Build for production
+npm run build
+```
+## Connect With Me
+- [GitHub](https://github.com/Zaid551)
+- [LinkedIn](https://linkedin.com/in/zaid-jamous-530543273)
