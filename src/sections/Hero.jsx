@@ -40,18 +40,7 @@ const socials = [
 
 export const Hero = () => {
 	return (
-		<section className="relative min-h-screen flex items-center overflow-hidden">
-			{/* Background */}
-			<div className="absolute inset-0 z-0">
-				<img
-					src="/public/images/hero-bg.jpg"
-					alt=""
-					aria-hidden="true"
-					className="w-full h-full object-cover opacity-15 blur-[1px]"
-				/>
-				<div className="absolute inset-0 bg-background/80" />
-			</div>
-
+		<section id="home" className="relative min-h-screen flex items-center overflow-hidden">
 			{/* Flaking ash */}
 			<GlowingAshBackground />
 

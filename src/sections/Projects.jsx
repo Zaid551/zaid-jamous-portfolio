@@ -2,9 +2,7 @@ import { useState } from 'react';
 import { ExternalLink, FolderCode } from 'lucide-react';
 import { GithubLogo } from '@phosphor-icons/react';
 
-// To add a project, copy one object and edit it.
-// To show a screenshot, put the image in public/projects/ and add
-// image: '/projects/your-image.png'. Without `image`, a placeholder is shown.
+
 const projects = [
 	{
 		title: 'Sanad',

@@ -1,9 +1,10 @@
 import { Button } from "@/components/Button"
 import { Logo } from "@/components/Logo"
-import { Briefcase, Code2, Mail, Menu, User, X } from "lucide-react"
+import { Briefcase, Code2, House, Mail, Menu, User, X } from "lucide-react"
 import { useEffect, useState } from "react"
 
 const navLinks = [
+  {href : "#home", label : "Home", icon : House},
   {href : "#about", label : "About", icon : User},
   {href : "#projects", label : "Projects", icon : Code2},
   {href : "#experience", label : "Experience", icon : Briefcase},

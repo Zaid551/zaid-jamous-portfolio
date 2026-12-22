@@ -24,10 +24,9 @@ export const Footer = () => {
 
   return (
     <footer className="relative border-t border-border">
-       {/* Flaking ash */}
-              <GlowingAshBackground count={14} className="opacity-70"/>
+      {/* Flaking ash */}
+      <GlowingAshBackground count={14} className="opacity-70"/>
       <div className="container mx-auto px-6 py-10">
-       
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           {/* Logo */}
           <a
