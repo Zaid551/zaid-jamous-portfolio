@@ -1,25 +1,43 @@
 import { Button } from "@/components/Button"
 import { Logo } from "@/components/Logo"
-import { Briefcase, Code2, House, Mail, Menu, User, X } from "lucide-react"
+import { Briefcase, Code2, Mail, Menu, User, X, Wrench } from "lucide-react"
 import { useEffect, useState } from "react"
 
 const navLinks = [
-  {href : "#home", label : "Home", icon : House},
   {href : "#about", label : "About", icon : User},
+  {href : "#skills", label : "Skills", icon : Wrench},
   {href : "#projects", label : "Projects", icon : Code2},
   {href : "#experience", label : "Experience", icon : Briefcase},
   {href : "#contact", label : "Contact", icon : Mail},
 ]
-export const Header = () => {
+export const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
+  const [activeId, setActiveId] = useState("")
   useEffect(()=>{
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50)
+      if (window.scrollY < 120) setActiveId("")
     }
     window.addEventListener("scroll", handleScroll)
     return () => window.removeEventListener("scroll", handleScroll)
   },[])
+  // Highlight the link of the section that is currently in the middle of the screen
+  useEffect(() => {
+    const sections = navLinks
+      .map((link) => document.querySelector(link.href))
+      .filter(Boolean)
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveId(`#${entry.target.id}`)
+        })
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    )
+    sections.forEach((section) => observer.observe(section))
+    return () => observer.disconnect()
+  }, [])
   return (
     <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${isScrolled ? "glass-strong py-3" : " bg-transparent py-5"}`}>
       <nav className="container flex justify-between items-center mx-auto px-6">
@@ -40,13 +58,23 @@ export const Header = () => {
         <div className="hidden md:flex items-center gap-1">
           <div className="glass rounded-full px-2 py-1 flex items-center gap-1">
             {navLinks.map((link,i) => (
-              <a href={link.href} key={i} className="px-4 py-2 text-sm text-muted-foreground hover:text-foreground rounded-full hover:bg-surface">{link.label}</a>
+              <a
+                href={link.href}
+                key={i}
+                aria-current={activeId === link.href ? "true" : undefined}
+                className={`px-4 py-2 text-sm rounded-full transition-colors hover:text-foreground hover:bg-surface ${activeId === link.href ? "text-foreground bg-surface" : "text-muted-foreground"}`}
+              >
+                {activeId === link.href && (
+                  <span aria-hidden="true" className="mr-2 inline-block h-1 w-1 rounded-full bg-crimson-glow align-middle" />
+                )}
+                {link.label}
+              </a>
             ))}
           </div>
         </div>
         {/* CTA Button */}
         <div className="hidden md:block">
-          <Button size="sm" href="#contact">Contact Me</Button>
+          <Button size="sm" href="#contact">Let's Talk</Button>
         </div>
         {/* Mobile Menu Button */}
         <button className="md:hidden p-2 text-foreground cursor-pointer"
@@ -67,14 +95,15 @@ export const Header = () => {
                   key={i} 
                   href={link.href}
                   onClick={()=> setIsMobileMenuOpen(false)}
-                  className="flex items-center gap-3 text-lg text-muted-foreground hover:text-foreground py-2"
+                  aria-current={activeId === link.href ? "true" : undefined}
+                  className={`flex items-center gap-3 text-lg hover:text-foreground py-2 ${activeId === link.href ? "text-foreground" : "text-muted-foreground"}`}
                 >
                   <Icon size={20} />
                   <span>{link.label}</span>
                 </a>
               )
             })}
-            <Button href="#contact" onClick={()=> setIsMobileMenuOpen(false)}>Contact Me</Button>
+            <Button href="#contact" onClick={()=> setIsMobileMenuOpen(false)}>Let's Talk</Button>
           </div>
         </div>
       )}

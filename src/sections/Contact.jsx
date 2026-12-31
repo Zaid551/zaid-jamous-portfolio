@@ -2,6 +2,10 @@ import { useState } from 'react';
 import { Mail, MapPin, Send, Check, Copy } from 'lucide-react';
 import { GithubLogo, LinkedinLogo } from '@phosphor-icons/react';
 import { Button } from '@/components/Button';
+import { SectionHeading, Accent } from '@/components/SectionHeading';
+import { SigilRings } from '@/components/art/SigilRings';
+import { FloatingFeathers } from '@/components/art/CrowFeathers';
+// import { Feather } from '@/components/art/Feather';
 
 const EMAIL = 'zaidjam512@gmail.com';
 
@@ -84,23 +88,21 @@ export const Contact = () => {
 
 	return (
 		<section id="contact" className="py-20 md:py-24 relative overflow-hidden">
+			{/* Atmosphere: soft crimson light, one faint ring and one feather */}
+			<div aria-hidden="true" className="pointer-events-none absolute inset-0">
+				<SigilRings
+					animated={false}
+					className="absolute -left-56 top-1/2 hidden w-[640px] -translate-y-1/2 opacity-[0.22] lg:block"
+				/>
+			</div>
+			<FloatingFeathers/>
 			<div className="container mx-auto px-6 relative z-10">
 				<div className="grid lg:grid-cols-2 gap-16 items-start">
 					{/* Left Column - Text & Contact Info */}
 					<div className="space-y-8">
-						<div className="animate-fade-in">
-							<span className="text-accent-text text-sm font-medium tracking-wider uppercase">
-								Contact
-							</span>
-						</div>
-
-						<h2 className="text-4xl md:text-5xl font-bold leading-tight animate-fade-in animation-delay-100 text-secondary">
-							Let's build something
-							<span className="font-serif italic font-normal text-white">
-								{' '}
-								worth shipping.
-							</span>
-						</h2>
+						<SectionHeading index="05" label="Contact">
+							Let's build something <Accent>worth shipping.</Accent>
+						</SectionHeading>
 
 						<p className="text-muted-foreground max-w-lg animate-fade-in animation-delay-200">
 							I'm open to junior Full-Stack and Front-End opportunities. Send me

@@ -1,10 +1,10 @@
 import { Heart } from "lucide-react"
 import { Logo } from "@/components/Logo"
 import { GithubLogo, LinkedinLogo } from "@phosphor-icons/react"
-import GlowingAshBackground from "../components/GlowingAshBackground"
 
 const footerLinks = [
   { href: "#about", label: "About" },
+  { href: "#skills", label: "Skills" },
   { href: "#projects", label: "Projects" },
   { href: "#experience", label: "Experience" },
   { href: "#contact", label: "Contact" },
@@ -24,8 +24,6 @@ export const Footer = () => {
 
   return (
     <footer className="relative border-t border-border">
-      {/* Flaking ash */}
-      <GlowingAshBackground count={14} className="opacity-70"/>
       <div className="container mx-auto px-6 py-10">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           {/* Logo */}

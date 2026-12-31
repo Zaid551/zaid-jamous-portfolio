@@ -1,181 +1,367 @@
+
 @import "tailwindcss";
 
+/* =========================================
+   1. DESIGN TOKENS — CRIMSON WINGS
+========================================= */
+
 @theme {
-  --color-background: #0b0d0e;
-  --color-foreground: #f0f2f5;
+  /* Base */
+  --color-background: #09090b;
+  --color-foreground: #f5f5f7;
 
-  --color-card: #121619;
-  --color-surface: #171c20;
+  /* Surfaces */
+  --color-surface: #191417;
 
+  /* Crimson palette */
   --color-primary: #b11226;
   --color-primary-foreground: #ffffff;
 
-  --color-secondary: #d7263d;
-  /* was #b11226 (about 1.7:1 on the background); now readable as text */
-  --color-secondary-foreground: #ff4d63;
-  --color-accent-text: #ff4d63;
+  --color-secondary: #e02b43;
+  --color-secondary-foreground: #ff6578;
 
-  --color-muted: #1e2429;
-  --color-muted-foreground: #8c96a3;
+  --color-accent-text: #ff405c;
+  --color-highlight: #ff304f;
 
-  --color-highlight: #f5a623;
+  /* Muted */
+  --color-muted: #211a1e;
+  --color-muted-foreground: #737985;
 
-  --color-border: rgba(255, 59, 83, 0.15);
+  /* Borders */
+  --color-border:  rgba(255, 255, 255, 0.09);
 
-  --radius: 0.75rem;
+  /* Extended crimson */
+  --color-crimson-glow: #ff304f;
+  --color-silver: #c4c7ce;
+  /* Typography */
+  --font-sans: "Inter", sans-serif;
+  --font-display: "Playfair Display", serif;
 }
 
-@layer base{
-  html{
+/* =========================================
+   2. GLOBAL CUSTOM PROPERTIES
+========================================= */
+
+:root {
+  /* Glassmorphism */
+  --glass-bg: rgba(20, 15, 19, 0.65);
+  --glass-border: rgba(255, 77, 99, 0.14);
+
+  /* Crimson glow */
+  --glow-soft: 0 0 20px rgba(177, 18, 38, 0.16);
+}
+
+/* =========================================
+   3. BASE STYLES
+========================================= */
+
+@layer base {
+  html {
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
   }
-  button{
-    cursor: pointer;
-  }
-  body{
+
+  body {
     background-color: var(--color-background);
     color: var(--color-foreground);
-    font-family: "Inter", sans-serif;
+    font-family: var(--font-sans);
+    font-weight: 400;
+    line-height: 1.7;
   }
-  ::selection{
-    background-color: color-mix(in srgb, var(--color-primary) 70%, transparent);
+
+  button {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background-color: color-mix(
+      in srgb,
+      var(--color-primary) 70%,
+      transparent
+    );
     color: var(--color-primary-foreground);
   }
-  .font-serif{
-    font-family: "Playfair Display", serif;
-  }
 }
-@layer components{
-  .glass{
-    background-color: color-mix(in srgb, var(--color-surface) 50%, transparent);
-    backdrop-filter: blur(16px);
-    border: 1px solid color-mix(in srgb, var(--color-border) 50%, transparent);
+
+/* =========================================
+   4. TYPOGRAPHY
+========================================= */
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* =========================================
+   5. GLASSMORPHISM
+========================================= */
+
+@layer components {
+  .glass {
+    background-color: var(--glass-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--glass-border);
   }
-  .glass-strong{
-    background-color: color-mix(in srgb, var(--color-surface) 80%, transparent);
+
+  .glass-strong {
+    background-color: color-mix(
+      in srgb,
+      var(--color-surface) 80%,
+      transparent
+    );
     backdrop-filter: blur(24px);
-    border: 1px solid color-mix(in srgb, var(--color-border) 60%, transparent);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid color-mix(
+      in srgb,
+      var(--color-border) 60%,
+      transparent
+    );
   }
-  .glow-text{
-    text-shadow: 0 0 30px color-mix(in srgb, var(--color-primary) 50%, transparent);
-  }
-  .glow-border{
-    box-shadow: 0 0 20px color-mix(in srgb, var(--color-primary) 20%, transparent),
-    inset 0 0 20px color-mix(in srgb, var(--color-primary) 5%, transparent);
+
+  /* Restrained crimson border illumination */
+  .glow-border {
+    box-shadow:
+      0 0 20px color-mix(
+        in srgb,
+        var(--color-primary) 20%,
+        transparent
+      ),
+      inset 0 0 20px color-mix(
+        in srgb,
+        var(--color-primary) 5%,
+        transparent
+      );
   }
 }
-@layer utilities{
-  @keyframes fade-in{
-    from{
-      opacity: 0;
-      transform: translateY(20px);
-      filter: blur(10px);
-    }
-    to{
-      opacity: 1;
-      transform: translateY(0);
-      filter: blur(0);
-    }
-  }
-  @keyframes slow-drift{
-    0%,
-    100%{
-      transform: translate(0, 0);
-    }
-    25%{
-      transform: translate(20px, -30px);
-    }
-    50%{
-      transform: translate(-15px, -20px);
-    }
-    75%{
-      transform: translate(30px, 10px);
-    }
+
+/* =========================================
+   6. GENERAL ANIMATIONS
+========================================= */
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+    filter: blur(10px);
   }
 
-  @keyframes float{
-    0%,
-    100%{
-      transform: translateY(0);
-    }
-    50%{
-      transform: translateY(-10px);
-    }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
   }
 
-  @keyframes marquee{
-    0%{
-      transform: translateX(0);
-    }
-    100%{
-      transform: translateX(-50%);
-    }
+  100% {
+    transform: translateX(-50%);
   }
-  .animate-fade-in{
-    animation: fade-in .8s ease-out both;
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fade-in 0.8s ease-out both;
   }
-  .animate-marquee{
+
+  .animate-marquee {
     animation: marquee 30s linear infinite;
   }
-  .animate-float{
-    animation: float 4s ease-in-out infinite;
-  }
-  .animation-delay-100{
+
+  .animation-delay-100 {
     animation-delay: 100ms;
   }
-  .animation-delay-200{
+
+  .animation-delay-200 {
     animation-delay: 200ms;
   }
-  .animation-delay-300{
+
+  .animation-delay-300 {
     animation-delay: 300ms;
   }
-  .animation-delay-400{
+
+  .animation-delay-400 {
     animation-delay: 400ms;
   }
-  .animation-delay-500{
+
+  .animation-delay-500 {
     animation-delay: 500ms;
   }
-  .animation-delay-600{
+
+  .animation-delay-600 {
     animation-delay: 600ms;
   }
-  .animation-delay-800{
+
+  .animation-delay-800 {
     animation-delay: 800ms;
-  }
-  @keyframes animated-border{
-    0%{
-      stroke-dashoffset: 400;
-    }
-    100%{
-      stroke-dashoffset: -550;
-    }
-  }
-  .group:hover .animated-border-path{
-    animation: animated-border 1.5s linear infinite;
-  }
-  .animated-border:hover{
-    background-color: color-mix(in srgb, var(--color-primary) 15%, transparent);
-    backdrop-filter: blur(16px);
-    box-shadow: 0 0 20px color-mix(in srgb, var(--color-primary) 20%, transparent);
-  }
-  @keyframes ashFloat {
-  0% {
-    transform: translateY(0px) rotate(0deg) scale(1);
-  }
-  50% {
-    transform: translateY(-25px) translateX(15px) rotate(180deg) scale(1.1);
-  }
-  100% {
-    transform: translateY(0px) rotate(360deg) scale(1);
   }
 }
 
-.animate-ash-float {
-  animation: ashFloat linear infinite alternate;
+/* =========================================
+   7. ANIMATED BORDERS
+========================================= */
+
+@keyframes animated-border {
+  0% {
+    stroke-dashoffset: 400;
+  }
+
+  100% {
+    stroke-dashoffset: -550;
+  }
+}
+
+.group:hover .animated-border-path {
+  animation: animated-border 1.5s linear infinite;
+}
+
+.animated-border:hover {
+  background-color: color-mix(
+    in srgb,
+    var(--color-primary) 15%,
+    transparent
+  );
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  box-shadow: var(--glow-soft);
+}
+
+/* =========================================
+   8. CRIMSON WINGS — GEOMETRIC SIGIL
+========================================= */
+
+@keyframes sigil-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sigil-cw,
+.sigil-ccw {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
   will-change: transform;
 }
+
+.sigil-cw {
+  animation: sigil-spin 160s linear infinite;
 }
+
+.sigil-ccw {
+  animation: sigil-spin 110s linear infinite reverse;
+}
+
+/* =========================================
+   9. CRIMSON WINGS — FLOATING FEATHERS
+========================================= */
+
+@keyframes feather-fall {
+  0% {
+    transform: translate3d(0, -18px, 0) rotate(var(--rot));
+  }
+
+  25% {
+    transform: translate3d(16px, 30px, 0) rotate(calc(var(--rot) + 12deg));
+  }
+
+  50% {
+    transform: translate3d(-10px, 75px, 0) rotate(calc(var(--rot) - 8deg));
+  }
+
+  75% {
+    transform: translate3d(13px, 120px, 0) rotate(calc(var(--rot) + 18deg));
+  }
+
+  100% {
+    transform: translate3d(-5px, 165px, 0) rotate(calc(var(--rot) + 25deg));
+  }
+}
+
+.feather-drift {
+  animation-name: feather-fall;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+/* =========================================
+   11. INTERACTIVE SPOTLIGHT
+========================================= */
+
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+
+.spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 0%),
+    color-mix(
+      in srgb,
+      var(--color-crimson-glow) 13%,
+      transparent
+    ),
+    transparent 62%
+  );
+}
+
+.spotlight:hover::after {
+  opacity: 1;
+}
+
+/* Keep card content above the spotlight layer */
+.spotlight > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================================
+   12. SECTION DIVIDERS
+========================================= */
+
+main > section {
+  position: relative;
+}
+
+main > section:not(:first-child)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(88%, 72rem);
+  height: 1px;
+  transform: translateX(-50%);
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--glass-border),
+    transparent
+  );
+
+  pointer-events: none;
+}
+
+/* =========================================
+   14. SCROLLBAR
+========================================= */
+
 /* Chrome, Edge, Safari */
+
 ::-webkit-scrollbar {
   width: 10px;
 }
@@ -190,6 +376,7 @@
     var(--color-primary),
     var(--color-secondary)
   );
+
   border-radius: 999px;
   border: 2px solid var(--color-background);
 }
@@ -207,22 +394,44 @@
 }
 
 /* Firefox */
+
 * {
   scrollbar-width: thin;
-  scrollbar-color: var(--color-primary) var(--color-background);
+  scrollbar-color:
+    var(--color-primary)
+    var(--color-background);
 }
 
-/* Respect users who ask for less motion */
+/* =========================================
+   15. ACCESSIBILITY — REDUCED MOTION
+========================================= */
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .animate-fade-in,
-  .animate-float,
   .animate-marquee,
-  .animate-ash-float {
-    animation: none;
+  .sigil-cw,
+  .sigil-ccw,
+  .feather-drift,
+  .group:hover .animated-border-path {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
-/* Fade-in animations below the fold wait until they scroll into view (see useReveal) */
+/* =========================================
+   16. SCROLL REVEAL SUPPORT
+========================================= */
+
 [data-reveal="pending"] {
   animation-play-state: paused;
 }

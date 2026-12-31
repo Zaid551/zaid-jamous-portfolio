@@ -1,147 +1,80 @@
-import { Code2, Lightbulb, Palette, Users } from 'lucide-react';
-
-const highlights = [
-	{
-		icon: Code2,
-		title: 'Clean Code',
-		description: 'Building reusable components and maintainable applications.',
-	},
-	{
-		icon: Lightbulb,
-		title: 'Problem Solving',
-		description: 'Breaking down challenges into practical solutions.',
-	},
-	{
-		icon: Users,
-		title: 'Teamwork',
-		description: 'Collaborating on projects using Git and Agile workflows.',
-	},
-	{
-		icon: Palette,
-		title: 'UI Craftsmanship',
-		description: 'Creating responsive and intuitive user interfaces.',
-	},
-];
-
-const toolbox = [
-	{
-		title: 'Frontend',
-		items: [
-			'React.js',
-			'TypeScript',
-			'JavaScript (ES6+)',
-			'HTML5',
-			'CSS3',
-			'Tailwind CSS',
-			'Bootstrap 5',
-			'Sass',
-		],
-	},
-	{
-		title: 'Backend & APIs',
-		items: ['NestJS', 'MongoDB', 'RESTful APIs', 'JWT Authentication', 'bcrypt'],
-	},
-	{
-		title: 'Tools & Design',
-		items: ['Git', 'GitHub', 'VS Code', 'Postman', 'Figma', 'Responsive Design'],
-	},
-];
+import { ArrowRight } from "lucide-react";
+import { SectionHeading, Accent } from "@/components/SectionHeading";
+import { SigilRings } from "@/components/art/SigilRings";
+import { FloatingFeathers } from "@/components/art/CrowFeathers";
 
 export const About = () => {
-	return (
-		<section id="about" className="py-20 md:py-24 relative overflow-hidden">
-			<div className="container mx-auto px-6 relative z-10">
-				<div className="grid lg:grid-cols-2 gap-16 items-center">
-					{/* Left Column */}
-					<div className="space-y-8">
-						<div className="animate-fade-in">
-							<span className="text-accent-text text-sm font-medium tracking-wider uppercase">
-								About Me
-							</span>
-						</div>
+  return (
+    <section id="about" className="relative isolate overflow-hidden py-24 md:py-28">
+      {/* Background atmosphere */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute -left-52 top-1/3 h-[480px] w-[480px] rounded-full bg-primary/[0.10] blur-[150px]" />
+        <div className="absolute -right-48 bottom-0 h-[420px] w-[420px] rounded-full bg-crimson-glow/[0.08] blur-[140px]" />
+      </div>
 
-						<h2 className="text-4xl md:text-5xl font-bold leading-tight animate-fade-in animation-delay-100 text-secondary">
-							Building the future,
-							<span className="font-serif italic font-normal text-white">
-								{' '}
-								one component at a time.
-							</span>
-						</h2>
+      <FloatingFeathers variant="about" />
 
-						<div className="space-y-4 text-muted-foreground animate-fade-in animation-delay-200">
-							<p>
-								I'm a Software Engineering graduate (Latakia University) who
-								builds modern, responsive web applications with React.js and
-								TypeScript.
-							</p>
-							<p>
-								I completed a Front-End internship at Tamkeen and the
-								Bytes4Future full-stack program by the Aga Khan Foundation,
-								where I built end-to-end apps with NestJS and MongoDB.
-							</p>
-							<p>
-								Before tech, I worked as an Arabic proofreader, which shaped my
-								eye for detail, clarity, and consistency, and I bring it to
-								every interface I build.
-							</p>
-						</div>
+      <div className="container relative z-10 mx-auto max-w-6xl px-6">
+        <SectionHeading index="01" label="About">
+          The details matter, <Accent>one component at a time.</Accent>
+        </SectionHeading>
 
-						<div className="glass rounded-2xl p-6 glow-border animate-fade-in animation-delay-300">
-							<p className="text-lg font-medium italic text-foreground">
-								"My goal is to turn ideas into functional, intuitive, and
-								meaningful digital experiences..."
-							</p>
-						</div>
-					</div>
+        <div className="mt-14 grid items-start gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+          {/* Portrait */}
+          <div className="relative mx-auto w-[88%] max-w-[360px] animate-fade-in lg:sticky lg:top-28 lg:w-full">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute left-1/2 top-1/2 w-[135%] -translate-x-1/2 -translate-y-1/2 opacity-40"
+            >
+              <SigilRings className="h-auto w-full" />
+            </div>
 
-					{/* Right Column - Highlights */}
-					<div className="grid sm:grid-cols-2 gap-6">
-						{highlights.map((item, idx) => (
-							<div
-								key={item.title}
-								className="group glass p-6 rounded-2xl animate-fade-in"
-								style={{ animationDelay: `${(idx + 1) * 100}ms` }}
-							>
-								<div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4 transition-colors group-hover:bg-primary/20">
-									<item.icon className="w-6 h-6 text-secondary" />
-								</div>
-								<h3 className="text-lg font-semibold mb-2">{item.title}</h3>
-								<p className="text-sm text-muted-foreground">
-									{item.description}
-								</p>
-							</div>
-						))}
-					</div>
-				</div>
+            <div className="relative rounded-[1.7rem] border border-white/[0.10] bg-white/[0.035] p-2 shadow-[0_20px_70px_rgba(0,0,0,0.35)] backdrop-blur-sm">
+              <img
+                src="/images/profile-image.webp"
+                alt="Zaid Jamous"
+                loading="lazy"
+                className="aspect-[4/5] w-full rounded-[1.25rem] object-cover object-center"
+              />
+            </div>
+          </div>
 
-				{/* Toolbox */}
-				<div className="mt-16 md:mt-20">
-					<h3 className="text-accent-text text-sm font-medium tracking-wider uppercase mb-6 animate-fade-in">
-						Toolbox
-					</h3>
-					<div className="grid md:grid-cols-3 gap-6">
-						{toolbox.map((group, idx) => (
-							<div
-								key={group.title}
-								className="glass rounded-2xl p-6 animate-fade-in"
-								style={{ animationDelay: `${(idx + 1) * 100}ms` }}
-							>
-								<h4 className="font-semibold mb-4">{group.title}</h4>
-								<ul className="flex flex-wrap gap-2">
-									{group.items.map((item) => (
-										<li
-											key={item}
-											className="px-3 py-1 rounded-full bg-muted text-xs text-muted-foreground"
-										>
-											{item}
-										</li>
-									))}
-								</ul>
-							</div>
-						))}
-					</div>
-				</div>
-			</div>
-		</section>
-	);
+          {/* Content */}
+          <div className="flex flex-col gap-10 animate-fade-in animation-delay-200">
+            <p className="border-l-2 border-primary/70 pl-5 font-display text-xl italic leading-relaxed text-foreground md:text-2xl">
+              “My goal is to turn ideas into functional, intuitive, and meaningful
+              digital experiences.”
+            </p>
+
+            <div className="max-w-2xl space-y-4 text-[15px] leading-7 text-muted-foreground md:text-base">
+              <p>
+                I’m a Software Engineering graduate who builds responsive web
+                apps with <span className="text-foreground">React and TypeScript</span>,
+                and works on the back end with{" "}
+                <span className="text-foreground">NestJS and MongoDB</span>.
+              </p>
+              <p>
+                Before software, I was an Arabic proofreader. It taught me to
+                catch what others miss and to keep things clear and consistent,
+                which is how I approach every interface.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.09] pt-6">
+              <p className="text-sm text-muted-foreground">
+                Open to junior Front-End and Full-Stack roles.
+              </p>
+              <a
+                href="#projects"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-accent-text hover:underline"
+              >
+                See my projects
+                <ArrowRight className="h-4 w-4" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 };

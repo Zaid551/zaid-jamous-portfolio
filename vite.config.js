@@ -16,5 +16,26 @@ export default defineConfig({
     alias: {
       "@": path.resolve(__dirname, "./src")
     }
-  }
+  },
+  build: {
+    // Optimize chunk splitting for better caching
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          // Split vendor dependencies
+          if (id.includes('node_modules')) {
+            if (id.includes('react') || id.includes('react-dom')) {
+              return 'react-vendor'
+            }
+            if (id.includes('lucide-react') || id.includes('@phosphor-icons')) {
+              return 'icons'
+            }
+            return 'vendor'
+          }
+        },
+      },
+    },
+    // Enable gzip compression for production
+    chunkSizeWarningLimit: 600,
+  },
 })

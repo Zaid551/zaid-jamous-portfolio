@@ -1,31 +1,18 @@
 import { ArrowRight, Download, ChevronDown } from 'lucide-react';
 import { FacebookLogo, GithubLogo, LinkedinLogo } from '@phosphor-icons/react';
+
 import { Button } from '@/components/Button';
 import { AnimatedBorderButton } from '../components/AnimatedBorderButton';
-import GlowingAshBackground from '../components/GlowingAshBackground';
-
-const skills = [
-	'React',
-	'TypeScript',
-	'JavaScript',
-	'Tailwind CSS',
-	'Bootstrap',
-	'HTML5',
-	'CSS3',
-	'Sass',
-	'NestJS',
-	'MongoDB',
-	'REST APIs',
-	'JWT',
-	'Git',
-	'GitHub',
-	'Postman',
-	'Figma',
-	'Vercel',
-];
+import { SigilRings } from '@/components/art/SigilRings';
+import { WingFan, FloatingFeathers } from '@/components/art/CrowFeathers';
+import { HERO_SKILLS } from '@/data/portfolioData';
 
 const socials = [
-	{ icon: GithubLogo, href: 'https://github.com/Zaid551', label: 'GitHub' },
+	{
+		icon: GithubLogo,
+		href: 'https://github.com/Zaid551',
+		label: 'GitHub',
+	},
 	{
 		icon: LinkedinLogo,
 		href: 'https://linkedin.com/in/zaid-jamous-530543273',
@@ -40,120 +27,193 @@ const socials = [
 
 export const Hero = () => {
 	return (
-		<section id="home" className="relative min-h-screen flex items-center overflow-hidden">
-			{/* Flaking ash */}
-			<GlowingAshBackground />
+		<section
+			id="home"
+			className="relative flex min-h-[100svh] items-center lg:py-3 overflow-hidden"
+		>
+			{/* Background */}
+			<div
+				aria-hidden="true"
+				className="pointer-events-none absolute inset-0 z-0"
+			>
+				<div className="absolute inset-0 bg-background/85" />
 
-			{/* Content */}
-			<div className="container mx-auto px-6 pt-32 pb-20 relative z-10">
-				<div className="grid lg:grid-cols-2 gap-12 items-center">
-					{/* Left Column - Text Content */}
-					<div className="space-y-8">
+				<div className="absolute -right-40 -top-40 h-[600px] w-[600px] rounded-full bg-crimson-glow/[0.09] blur-[150px]" />
+
+				<div className="absolute -bottom-48 -left-40 h-[500px] w-[500px] rounded-full bg-primary/[0.08] blur-[150px]" />
+
+				<div className="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.035)_1px,transparent_1px)] [background-size:34px_34px] opacity-20" />
+			</div>
+			{/* Floating feathers */}
+			<FloatingFeathers variant="hero" />
+
+			<div className="container relative z-10 mx-auto px-6 pb-14 pt-24 lg:py-20">
+				<div className="grid items-center gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-8">
+					{/* LEFT: Introduction */}
+					<div className="relative z-20 flex min-w-0 flex-col gap-7">
+						{/* Role */}
 						<div className="animate-fade-in">
-							<span className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-sm text-accent-text">
-								<span className="w-2 h-2 bg-accent-text rounded-full animate-pulse" />
-								Junior Full-Stack Developer • Front-End Focused
-							</span>
+							<div className="inline-flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-secondary">
+								<span className="h-2 w-2 rounded-full bg-accent-text shadow-[0_0_10px_rgba(255,48,79,0.8)]" />
+								Junior Software Engineer
+								<span className="text-muted-foreground">-</span>
+								FRONT-END FOCUSED
+							</div>
 						</div>
 
-						{/* Headline */}
-						<div className="space-y-4">
-							<h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight animate-fade-in animation-delay-200">
-								Crafting{' '}
-								<span className="text-secondary glow-text">Digital</span>
-								<br />
-								Experiences with
-								<br />
-								<span className="font-serif italic font-normal text-white">
-									Precision.
+						{/* Name */}
+						<div className="animate-fade-in animation-delay-200">
+							<h1 className="flex flex-col leading-[0.86]">
+								<span className="text-7xl font-bold tracking-[-0.065em] text-foreground sm:text-8xl lg:text-[7.2rem]">
+									Zaid
+								</span>
+
+								<span className="mt-4 font-display text-7xl font-medium italic tracking-[-0.055em] text-accent-text sm:text-8xl lg:text-[7.2rem]">
+									Jamous.
 								</span>
 							</h1>
-							<p className="text-lg text-muted-foreground max-w-lg animate-fade-in animation-delay-200">
-								Hi, I'm Zaid Jamous — a Junior Full-Stack Developer and Software
-								Engineering graduate, focused on React.js and TypeScript with
-								hands-on NestJS and MongoDB experience.
+						</div>
+
+						{/* Introduction */}
+						<div className="max-w-xl space-y-4 animate-fade-in animation-delay-300">
+							<p className="text-lg leading-relaxed text-foreground sm:text-xl">
+								I build responsive, user-focused interfaces with{' '}
+								<span className="font-semibold text-secondary">
+									React and TypeScript
+								</span>
+								, and bring them to life using{' '}
+								<span className="font-semibold text-secondary">NestJS.</span>
+							</p>
+
+							<p className="max-w-lg font-display text-base italic leading-relaxed text-silver">
+								My background in proofreading taught me to notice the details —
+								a mindset I bring to every interface I build.
 							</p>
 						</div>
 
-						{/* CTAs */}
-						<div className="flex gap-4 flex-wrap animate-fade-in animation-delay-300">
-							<Button size="lg" href="#contact">
-								Contact me <ArrowRight className="w-5 h-5" />
+						{/* Actions */}
+						<div className="flex flex-wrap items-center gap-3 animate-fade-in animation-delay-400">
+							<Button size="default" href="#projects">
+								View Selected Work
+								<ArrowRight className="h-5 w-5" />
 							</Button>
+
 							<AnimatedBorderButton href="/files/Zaid_Jamous_CV.pdf" download>
-									<Download className="w-5 h-5" />
-									Download CV
-								</AnimatedBorderButton>
+								<Download className="h-5 w-5" />
+								Download CV
+							</AnimatedBorderButton>
 						</div>
 
-						{/* Social Links */}
-						<div className="flex items-center gap-4 animate-fade-in animation-delay-400">
-							<span className="text-sm text-muted-foreground">Follow me: </span>
-							{socials.map((social) => (
+						{/* Socials */}
+						<div className="flex items-center gap-4 animate-fade-in animation-delay-500">
+							<span className="text-xs uppercase tracking-[0.16em] text-muted-foreground">
+								Find me on
+							</span>
+
+							<span className="h-px w-7 bg-border" />
+
+							{socials.map(social => (
 								<a
 									key={social.label}
 									href={social.href}
 									target="_blank"
 									rel="noopener noreferrer"
 									aria-label={social.label}
-									className="p-2 rounded-full glass hover:text-accent-text hover:bg-primary/10 transition-all duration-300"
+									className="rounded-full border border-white/[0.08] bg-white/[0.025] p-2.5 text-muted-foreground transition-all duration-300 hover:border-accent-text/40 hover:bg-primary/10 hover:text-accent-text"
 								>
-									<social.icon className="w-5 h-5" />
+									<social.icon className="h-[18px] w-[18px]" />
 								</a>
 							))}
 						</div>
 					</div>
 
-					{/* Right Column - Profile Image */}
-					<div className="relative animate-fade-in animation-delay-300">
-						<div className="relative max-w-md mx-auto">
-							<div className="absolute -inset-4 rounded-full bg-primary/20 blur-3xl" />
-							<div className="relative glass rounded-3xl p-2 glow-border">
+					{/* RIGHT: Portrait and wings */}
+					<div className="relative mx-auto w-full max-w-[500px] lg:-translate-y-6 animate-fade-in animation-delay-300">
+						{/* Artwork */}
+						<div
+							aria-hidden="true"
+							className="pointer-events-none absolute inset-0"
+						>
+							{/* Geometric sigil */}
+							<div className="absolute left-1/2 top-[60%] w-[145%] -translate-x-1/2 -translate-y-1/2 opacity-45">
+								<SigilRings className="h-auto w-full" />
+							</div>
+
+							{/* Left wing */}
+							<WingFan
+								className="
+									absolute
+									-bottom-[8%]
+									right-[35%]
+									z-10
+									hidden
+									w-[34rem]
+									max-w-none
+									opacity-100
+									sm:block
+									lg:w-[39rem]
+								"
+							/>
+
+							{/* Right wing */}
+							<WingFan
+								flip
+								className="
+									absolute
+									-bottom-[8%]
+									left-[35%]
+									z-10
+									hidden
+									w-[34rem]
+									max-w-none
+									opacity-100
+									sm:block
+									lg:w-[39rem]"/>
+						</div>
+
+						{/* Crimson glow */}
+						<div
+							aria-hidden="true"
+							className="absolute inset-x-8 bottom-4 top-12 rounded-full bg-primary/20 blur-[90px]"
+						/>
+
+						{/* Portrait */}
+						<div className="relative z-20 mx-auto w-[72%] max-w-87.5">
+							<div className="relative rounded-4xl border border-white/10 bg-white/[0.035] p-2 shadow-[0_20px_100px_rgba(0,0,0,0.45)] backdrop-blur-md lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none lg:backdrop-blur-none">
 								<img
-									src="/images/profile-image1.webp"
+									src="/images/hero.webp"
 									alt="Zaid Jamous"
-									className="w-full aspect-4/5 object-cover rounded-2xl"
+									className="aspect-4/5 w-full rounded-3xl object-cover object-top lg:rounded-none lg:mask-[linear-gradient(to_bottom,black_75%,transparent),linear-gradient(to_right,transparent,black_9%,black_91%,transparent)] lg:mask-intersect"
 								/>
 
-								{/* Floating Badge */}
-								<div className="absolute -bottom-4 -right-4 glass rounded-xl px-4 py-3 animate-float">
-									<div className="flex items-center gap-3">
-										<div className="w-3 h-3 rounded-full bg-green-500 animate-pulse" />
-										<span className="text-sm font-medium">
-											Available for work
-										</span>
-									</div>
-								</div>
+								<div className="pointer-events-none absolute inset-x-2 bottom-2 h-1/3 rounded-b-[1.5rem] bg-gradient-to-t from-black/50 to-transparent lg:hidden" />
 
-								{/* Stats Badge */}
-								<div className="absolute -top-4 -left-4 glass rounded-xl px-4 py-3 animate-float animation-delay-500">
-									<div className="text-2xl font-bold text-secondary">
-										Hands-on
-									</div>
-									<div className="text-sm text-muted-foreground">
-										Project Experience
-									</div>
+								{/* Availability */}
+								<div className="absolute -bottom-5 -right-8 z-30 flex items-center gap-2 whitespace-nowrap rounded-xl border border-white/[0.10] bg-[#151116]/90 px-4 py-3 shadow-xl backdrop-blur-xl lg:-bottom-4 lg:right-auto lg:left-1/2 lg:-translate-x-1/2">
+									<span className="h-2.5 w-2.5 rounded-full bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.6)]" />
+									<span className="text-xs font-medium text-foreground">
+										Open to opportunities
+									</span>
 								</div>
 							</div>
-							<div className="absolute bottom-0 left-0 right-0 h-1/3 rounded-b-2xl bg-linear-to-t from-black/60 via-black/20 to-transparent pointer-events-none" />
 						</div>
 					</div>
 				</div>
-
-				{/* Skills Section */}
-				<div className="mt-20 animate-fade-in animation-delay-600">
-					<p className="text-sm text-muted-foreground text-center mb-6">
+				{/* Technology ticker */}
+				<div className="mt-12 animate-fade-in animation-delay-600">
+					<p className="mb-5 text-center text-[10px] font-medium uppercase tracking-[0.25em] text-muted-foreground">
 						Technologies I work with
 					</p>
+
 					<div className="relative overflow-hidden">
-						<div className="flex animate-marquee">
-							{[...skills, ...skills].map((skill, idx) => (
+						<div className="flex w-max animate-marquee">
+							{[...HERO_SKILLS, ...HERO_SKILLS].map((skill, idx) => (
 								<div
-									key={idx}
-									aria-hidden={idx >= skills.length}
-									className="shrink-0 px-8 py-4"
+									key={`${skill}-${idx}`}
+									aria-hidden={idx >= HERO_SKILLS.length}
+									className="shrink-0 px-7 py-2"
 								>
-									<span className="text-xl text-muted-foreground/50 hover:text-muted-foreground font-semibold transition-colors">
+									<span className="text-base font-semibold tracking-wide text-silver/75 transition-colors duration-300 hover:text-foreground">
 										{skill}
 									</span>
 								</div>
@@ -164,13 +224,16 @@ export const Hero = () => {
 			</div>
 
 			{/* Scroll indicator */}
-			<div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-fade-in animation-delay-800">
+			<div className="absolute bottom-5 left-1/2 z-20 hidden -translate-x-1/2 animate-fade-in animation-delay-800 md:block">
 				<a
 					href="#about"
-					className="flex flex-col items-center gap-2 text-muted-foreground hover:text-accent-text transition-colors group"
+					aria-label="Scroll to About section"
+					className="group flex flex-col items-center gap-1 text-muted-foreground transition-colors hover:text-accent-text"
 				>
-					<span className="text-xs uppercase tracking-wider">Scroll</span>
-					<ChevronDown className="w-6 h-6 animate-bounce" />
+					<span className="text-[10px] uppercase tracking-[0.22em]">
+						Scroll
+					</span>
+					<ChevronDown className="h-5 w-5 animate-bounce" />
 				</a>
 			</div>
 		</section>
